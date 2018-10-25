@@ -32,8 +32,6 @@ mutation detection tools and clonal decomposition tools.
   - [PyClone 0.13.0](https://bitbucket.org/aroth85/pyclone/wiki/Home) (Python 2.7)
 
   
-
-  
 ## File organization
 Suppose the organization of the input and output is as follows:
   - **sample_single**: for single tumor sample

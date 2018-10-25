@@ -2,7 +2,7 @@
 The following steps illustrate how to use PSiTE to simulate single-sector and multiple-sector tumor samples, which will be used in evaluating tools in mutation detection and clonal decomposition.
 Only WES sample are simulated here. The processing of WGS samples is similar. 
 
-- Prepare the sample tree.
+- Prepare the cell genealogy tree of tumor sample
 
   - For a single tumor sample, the cell genealogy tree can be generated with program *[ms](http://home.uchicago.edu/rhudson1/source/mksamples.html)*. We assume the tumor population started to grow from a pre-malignant tissue with 1000 cells. It rapidly expanded to a tumor with 100 million cells in about 2 years. If the number of generations in two years is 365, the growth rate measured in coalescent unit is about 126.169. Hence, the coalescent tree of one million tumor cells which are sampled from this tumor was generated with the following command:   
     `ms 1000000 1 -G 126.169 -T -seed 123 456 789 | tail -n1 > ms1mG126.tree`

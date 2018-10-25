@@ -27,7 +27,7 @@ mutation detection tools and clonal decomposition tools.
     - sambamba: 0.6.5
     - samtools: 1.3
     - snpeff: 4.2   
-  - sequenza: 2.1.2 (Python 2.7)  
+  - [sequenza](http://www.cbs.dtu.dk/biotools/sequenza/): 2.1.2 (Python 2.7)  
 - Tools for clonal decomposition
   - [PyClone 0.13.0](https://bitbucket.org/aroth85/pyclone/wiki/Home) (Python 2.7)
 
@@ -36,10 +36,18 @@ mutation detection tools and clonal decomposition tools.
 Suppose the organization of the input and output is as follows:
   - **sample_single**: for single tumor sample
     - **input**: folder containing input files
-    - **output**: folder containing output files
+    - **output**: folder containing output files of PSiTE
+    - **mutect_output**: folder containing output files of running Mutect
+    - **sequenza_output**: folder containing output files of running Sequenza
+    - **pyclone_output**: folder containing output files of running PyClone
+    - **comparison**: folder containing output files of evaulating different tools
     - **scripts**: folder containing scripts used for analysis
-  - **sample_multiple**: for multiple tumor samples
+  - **sample_multiple**: for multi-regional tumor sample
     - **input**: folder containing input files
+    - **mutect_output**: folder containing output files of running Mutect
+    - **sequenza_output**: folder containing output files of running Sequenza
+    - **pyclone_output**: folder containing output files of running PyClone
+    - **comparison**: folder containing output files of evaulating different tools
     - **output**: folder containing output files
     - **scripts**: folder containing scripts used for analysis
   - **sequenza_pipeline**: scripts used for running sequenza 

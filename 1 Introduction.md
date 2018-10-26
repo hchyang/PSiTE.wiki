@@ -7,7 +7,7 @@ related tools.
 
 ### Hardware 
 - A 32 or 64 bit computer
-- 64 GB RAM
+- 64 GB RAM 
 - 16 CPUs
 - 1 TB disk space
 
@@ -54,6 +54,8 @@ Suppose the organization of the input and output is as follows:
 
 Some of the input data and all the necessary scripts are available at https://github.com/hchyang/PSiTE/tree/master/example.
 
+The tutoral **strictly** follows the file organization here. So if the file organization is different, you have to change the scripts. 
+
 
 ## Test Procedures
-  The following steps illustrate how to use PSiTE to simulate tumor samples and use the simulated data to benchmark clonal decomposition methods.
+  The following pages illustrate how to use PSiTE to simulate tumor samples and use the simulated data to benchmark clonal decomposition methods.

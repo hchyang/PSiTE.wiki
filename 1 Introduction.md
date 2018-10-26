@@ -1,14 +1,15 @@
-# A demo on the usage of PSiTE in benchmarking
+# A demo on the usage of PSiTE 
 
-Here we show a step-by-step illustration of how to use PSiTE to evaluate
-mutation detection tools and clonal decomposition tools. 
+Here we show a step-by-step illustration of how to use PSiTE to generate data and evaluate
+related tools. 
 
-## System Requirements
-### Hardware
+## System configuration
+
+### Hardware 
 - A 32 or 64 bit computer
-- at least 30 GB RAM
-- at least 16 CPUs
-- at least 500 GB disk space
+- 64 GB RAM
+- 16 CPUs
+- 1 TB disk space
 
 ### Software 
 - Linux OS  

@@ -2,10 +2,14 @@
 
 The cell genealogy tree of tumor sample is the backbone of the simulation. It is **important** to generate a tree which reasonably simulates the evolution of a tumor population.
 
-- For single tumor sample, the cell genealogy tree can be generated with program *[ms](http://home.uchicago.edu/rhudson1/source/mksamples.html)*. We assume that the tumor population started to grow from a pre-malignant tissue with 1000 cells. It rapidly expanded to a tumor with 100 million cells in about 2 years. If the number of generations in two years is 365, the growth rate measured in coalescent unit is about 126.169. Hence, the coalescent tree of one million tumor cells which are sampled from this tumor was generated with the following command:   
+- For single tumor sample    
+
+  The cell genealogy tree can be generated with program *[ms](http://home.uchicago.edu/rhudson1/source/mksamples.html)*. We assume that the tumor population started to grow from a pre-malignant tissue with 1000 cells. It rapidly expanded to a tumor with 100 million cells in about 2 years. If the number of generations in two years is 365, the growth rate measured in coalescent unit is about 126.169. Hence, the coalescent tree of one million tumor cells which are sampled from this tumor was generated with the following command:   
   `ms 1000000 1 -G 126.169 -T -seed 123 456 789 | tail -n1 > ms1mG126.tree`
     
-- For multi-regional tumor sample, the cell genealogy tree can be generated with program *[tumopp](https://github.com/heavywatal/tumopp)*. We assume the tumor population of 10 million cells had birth rate 1, death rate 0.2, and migration rate 2.0. The new cells were randomly placed in the neighborhood of the parent cell. The evolutionary process of this population can be simulated with the following command:    
+- For multi-regional tumor sample  
+
+  The cell genealogy tree can be generated with program *[tumopp](https://github.com/heavywatal/tumopp)*. We assume the tumor population of 10 million cells had birth rate 1, death rate 0.2, and migration rate 2.0. The new cells were randomly placed in the neighborhood of the parent cell. The evolutionary process of this population can be simulated with the following command:    
   `tumopp -C hex -N 10000000 -d 0.2 -m 2.0 -P random -o input`  
   
   The output of tumopp are put in folder input. There are 2 output files: program_options.conf, which reecords the parameters used in the simulation; population.tsv.gz which contains the information for each cell in the final population.

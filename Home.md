@@ -1,4 +1,4 @@
-Welcome to the CSiTE wiki!
+Welcome to the PSiTE wiki!
 
 In this wiki, a tutorial is shown on:
 1. how to use PSiTE to generate short sequencing data  

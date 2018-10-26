@@ -50,7 +50,8 @@ Suppose the organization of the input and output is as follows:
     - **comparison**: folder containing output files of evaulating different tools
     - **output**: folder containing output files
     - **scripts**: folder containing scripts used for analysis
-  - **sequenza_pipeline**: scripts used for running sequenza 
+
+Some of the input data and all the necessary scripts are available at https://github.com/hchyang/PSiTE/tree/master/example.
 
 
 ## Test Procedures

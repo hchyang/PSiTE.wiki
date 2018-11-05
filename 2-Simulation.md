@@ -14,8 +14,8 @@ The cell genealogy tree of tumor sample is the backbone of the simulation. It is
   
   The output of tumopp are put in folder input. There are 2 output files: program_options.conf, which reecords the parameters used in the simulation; population.tsv.gz which contains the information for each cell in the final population.
   
-  Then five samples each with around 60000 cells can be extracted from the population with the command below. Given input/sectors.txt (see next sector for details), the script scripts/tumopp2ms.py will output the sample tree (input/tumopp_subtree.nhx) and the relationship between cells and sample (input/sampled_ids.txt).  
-    `zcat input/population.tsv.gz | python scripts/tumopp2ms.py -s input/sectors.txt -S input/sampled_ids.txt -t input/tumopp_subtree.nhx -`
+  Then five samples each with around 60000 cells can be extracted from the population with the command below. Given input/sectors_loci.txt (see next sector for details), the script scripts/tumopp2ms.py will output the sample tree (input/tumopp_subtree.nhx) and the relationship between cells and sample (input/sampled_ids.txt).  
+    `zcat input/population.tsv.gz | python scripts/tumopp2ms.py -s input/sectors_loci.txt -S input/sampled_ids.txt -t input/tumopp_subtree.nhx -`
 
   The extracted sample tree is in NHX format, which cannot be processed by *phylovar* for now. It has to be converted to the NEWICK format that can be accepted by *phylovar*. The NEWICK tree can be obtained via running nhx2nwk.R.  
   `Rscript scripts/nhx2nwk.R`   
@@ -34,7 +34,7 @@ The cell genealogy tree of tumor sample is the backbone of the simulation. It is
 
   * affiliation_tumopp_random.txt, specifing the relationship between sampled cells and the samples. It can be obtained by the provided script file write_affiliation.R. This file is only required in simulating multi-regional tumor samples, so it is only present in sample_multiple/input. 
 
-  * sectors.txt, specifing the locations of each tumor sample in a population of tumor cells. This file is only required in simulating multi-regional tumor samples, so it is only present in sample_multiple/input.
+  * sectors_loci.txt, specifing the locations of each tumor sample in a population of tumor cells. This file is only required in simulating multi-regional tumor samples, so it is only present in sample_multiple/input.
 
 
 - Two other files are required to be put into directory *input*:

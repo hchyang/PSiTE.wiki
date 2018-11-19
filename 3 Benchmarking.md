@@ -19,7 +19,7 @@ The following steps illustrate how to utilize the output of PSiTE to evaluate mu
 - Compare SNVs in exome region with the simulated SNVs  
   The script cmp_snv.sh is used to get a brief summary of SNV precitions, including false positive and false negative predictions.
   
-  - For single tumor sample    
+  - For single tumor sample                    
   `bash scripts/cmp_snv.sh mutect_output/out/variants/ snv_stats.txt`
   
   - For multi-regional tumor sample   
@@ -32,10 +32,19 @@ The following steps illustrate how to utilize the output of PSiTE to evaluate mu
 #### Evaluating CNV detection tool (Sequenza)
 - Call CNVs with sequenza. 
 
-  A Snakemake pipeline (Snakefile_sequenza_wes) to run Sequenza is provided in *scripts*. A wrapper script run_sequenza.sh is used to execute the pipeline.   
+  A Snakemake pipeline (Snakefile_sequenza_wes) to run Sequenza is provided in *scripts*. A wrapper script run_sequenza.sh is used to execute the pipeline. Please use **Python 2** to run Sequenza pipeline.  
+   
+  - For single tumor sample  
   `
-  bash scripts/run_sequenza.sh
+  bash scripts/run_sequenza.sh  $PWD/mutect_output/ $PWD/sequenza_output/
   `
+  
+  - For multi-regional tumor sample   
+  ```
+  for i in {1..5..1}; do
+    bash scripts/run_sequenza.sh $PWD/mutect_output/sct"$i" $PWD/sequenza_output/sct"$i" 
+  done
+  ```
   
 - Compare CNVs in exome region with the simulated CNVs   
   The script cmp_cnv.sh is used to get a brief summary of CNV precitions, including predicted ploidy, purity, false positives, and false negatives. It will call script compare_cnv.py to compute the overlap between predicted CNVs and simulated CNVs. This script is from paper *"Rieber, N., Bohnert, R., Ziehm, U. and Jansen, G., 2017. Reliability of algorithmic somatic copy number alteration detection from targeted capture data. Bioinformatics, 33(18), pp.2791-2798"*.    
@@ -82,7 +91,10 @@ The following steps illustrate how to utilize the output of PSiTE to evaluate mu
       `Rscript scripts/parse_tree_single.R`
       
     - For multi-regional tumor sample    
+      Please move tumor.tipnode.map from output/ back to output/tipnode_samples.map/ if it was moved before.    
+      `move output/tumor.tipnode.map output/tipnode_samples.map/`      
       `Rscript scripts/parse_tree_multiple.R`
+      
       
   - Compare the results of PyClone with simulated truth.   
     The script cmp_clone.sh is used to get a brief summary of clonal decompositions. It will call script compare_clone.R to compute metrics about the quality of mutaional clustering and visualize the mutation assignment across simulated clones and clones predicted by PyClone.  

@@ -4,7 +4,7 @@ The following steps illustrate how to utilize the output of PSiTE to evaluate mu
 #### Evaluating SNV detection tool (Mutect)
 - Call SNVs with Mutect 
 
-  After installing the [GIS RPD pipeline](https://github.com/gis-rpd/pipelines) (Version 2017-10), the following command can be used to run mutect. The GIS RPD pipeline combines multiple tools to do mutation calling. Users may also use other approaches to get the results of Mutect on the simulated data.
+  After installing the [GIS RPD pipeline](https://github.com/gis-rpd/pipelines) (Version 2017-10), the following command can be used to run mutect. The GIS RPD pipeline combines multiple tools to do mutation calling. The output folder *mutect_output* will be automatically created by the pipeline. Users may also use other approaches to get the results of Mutect on the simulated data. 
  
   - For single tumor sample   
     `rpd/pipelines/pipelines.2017-10/run mutect --normal-fq1 output/wes_reads/merged/wessim_normal_1.fastq.gz --normal-fq2 output/wes_reads/merged/wessim_normal_2.fastq.gz --tumor-fq1 output/wes_reads/merged/wessim_tumor_1.fastq.gz --tumor-fq2 output/wes_reads/merged/wessim_tumor_2.fastq.gz -t WES -l input/S03723314_Covered_c3.bed -o mutect_output --name mutect_output -v --restarts 0`
@@ -32,7 +32,7 @@ The following steps illustrate how to utilize the output of PSiTE to evaluate mu
 #### Evaluating CNV detection tool (Sequenza)
 - Call CNVs with sequenza. 
 
-  A Snakemake pipeline (Snakefile_sequenza_wes) to run Sequenza is provided in *scripts*. A wrapper script run_sequenza.sh is used to execute the pipeline. Please use **Python 2** to run Sequenza pipeline.  
+  A Snakemake pipeline (Snakefile_sequenza_wes) to run Sequenza is provided in *scripts*. A wrapper script run_sequenza.sh is used to execute the pipeline. Please use **Python 2** to run Sequenza pipeline.  The output will be put in folder *sequenza_output*. Please create this folder if it does not exist.
    
   - For single tumor sample  
   `
@@ -54,13 +54,13 @@ The following steps illustrate how to utilize the output of PSiTE to evaluate mu
   
   - For multi-regional tumor sample   
   ```
-  for i in {1..5..1}; do
+  for i in {2..5..1}; do
     bash scripts/cmp_cnv.sh sequenza_output/sct"$i"/output/sequenza/sample/ cnv_stats_sct"$i".txt 
   done  
   ```
   
 #### Evaluating clonal decomposition tool (PyClone)  
-- Run PyClone based on the output of Mutect and Sequenza. The output is in folder pyclone_output.
+- Run PyClone based on the output of Mutect and Sequenza. The output will be put in folder *pyclone_output*. Please create this folder if it does not exist.
 
     - For single tumor sample    
       ```  

@@ -5,7 +5,7 @@ The cell genealogy tree of tumor sample is the backbone of the simulation. It is
 - For single tumor sample    
 
   The cell genealogy tree can be generated with program *[ms](http://home.uchicago.edu/rhudson1/source/mksamples.html)*. We assume that the tumor population started to grow from a pre-malignant tissue with 1000 cells (N<sub>0</sub>). It rapidly expanded to a tumor with 100 million cells (N<sub>t</sub>) in about 2 years. If the number of generations in two years is 365, If we measure time in 4N<sub>e</sub> generations (N<sub>e</sub>=1000), the time in coalescent unit (t) is 0.09125 (t/4N<sub>e</sub>). Then the growth rate measured in coalescent unit is about 126.169 (log(N<sub>t</sub>/(tN<sub>0</sub>)). Hence, the coalescent tree of one million tumor cells which are sampled from this tumor was generated with the following command:   
-  `ms 1000000 1 -G 126.169 -T -seed 123 456 789 | tail -n1 > ms1mG126.tree`
+  `ms 1000000 1 -G 126.169 -T -seed 123 456 789 | tail -n1 > ms1mG126.nwk`
     
 - For multi-regional tumor sample  
 
@@ -74,10 +74,10 @@ Only WES sample are simulated here. The processing of WGS samples is similar.
 
 - Run *phylovar* to simulate somatic variants of the sample.
     - For single tumor sample,     
-    `psite.py phylovar --tree input/ms1mG126.tree --config input/cfg_ms1mG126.yaml --trunk_vars input/trunk8000snvs.txt --purity 0.6 --sex_chr X,X --prune 0.05 --nodes_vars output/nodes_vars.txt --snv_genotype output/snv_genotype.txt --ind_cnvs output/cnv_genotype.txt --cnv_profile output/cnv_profile.txt --nhx output/tree.nhx --nodes_ccf output/nodes_ccf.txt  --map output/tipnode_samples.map --chain output/tumor_chain --snv output/phylovar_snvs --cnv output/phylovar_cnvs --log output/phylovar.log --random_seed 123456`
+    `psite.py phylovar --tree input/ms1mG126.nwk --config input/cfg_ms1mG126.yaml --trunk_vars input/trunk8000snvs.txt --purity 0.6 --sex_chr X,X --prune 0.05 --nodes_vars output/nodes_vars.txt --snv_genotype output/snv_genotype.txt --ind_cnvs output/cnv_genotype.txt --cnv_profile output/cnv_profile.txt --nhx output/tree.nhx --nodes_ccf output/nodes_ccf.txt  --map output/tipnode_samples.map --chain output/tumor_chain --snv output/phylovar_snvs --cnv output/phylovar_cnvs --log output/phylovar.log --random_seed 123456`
 
     - For multi-regional tumor sample,    
-    `psite.py phylovar --affiliation input/affiliation_tumopp_random.txt --tree input/tumopp_subtree.nhx --config input/cfg_tumopp.yaml --trunk_vars input/trunk8000snvs.txt --purity 0.6 --sex_chr X,X --prune 0.05 --nodes_vars output/nodes_vars.txt --snv_genotype output/snv_genotype.txt --ind_cnvs output/cnv_genotype.txt --cnv_profile output/cnv_profile.txt --nhx output/tree.nhx --nodes_ccf output/nodes_ccf.txt  --map output/tipnode_samples.map --chain output/tumor_chain --snv output/phylovar_snvs --cnv output/phylovar_cnvs --log output/phylovar.log --random_seed 123456 `
+    `psite.py phylovar --affiliation input/affiliation_tumopp_random.txt --tree input/tumopp_subtree.nwk --config input/cfg_tumopp.yaml --trunk_vars input/trunk8000snvs.txt --purity 0.6 --sex_chr X,X --prune 0.05 --nodes_vars output/nodes_vars.txt --snv_genotype output/snv_genotype.txt --ind_cnvs output/cnv_genotype.txt --cnv_profile output/cnv_profile.txt --nhx output/tree.nhx --nodes_ccf output/nodes_ccf.txt  --map output/tipnode_samples.map --chain output/tumor_chain --snv output/phylovar_snvs --cnv output/phylovar_cnvs --log output/phylovar.log --random_seed 123456 `
 
   __Mutiple runs of *phylovar* may be needed__ to get the desired distribution of somatic mutations, by tuning the parameters in the YAML file.
   

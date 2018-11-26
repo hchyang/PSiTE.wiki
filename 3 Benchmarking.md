@@ -97,13 +97,9 @@ The following steps illustrate how to utilize the output of PSiTE to evaluate mu
       
       
   - Compare the results of PyClone with simulated truth.   
-    The script cmp_clone.sh is used to get a brief summary of clonal decompositions. It will call script compare_clone.R to compute metrics about the quality of mutaional clustering and visualize the mutation assignment across simulated clones and clones predicted by PyClone.  
-    
-    - For single tumor sample   
-      `bash scripts/cmp_clone.sh Y`
+    The script cmp_clone.sh is used to get a brief summary of clonal decompositions. It will call script compare_clone.R to compute metrics about the quality of mutaional clustering and visualize the mutation assignment across simulated clones and clones predicted by PyClone.     
+      `bash scripts/cmp_clone.sh`
 
-    - For multi-regional tumor sample    
-      `bash scripts/cmp_clone.sh N`
         
 ## Note
 With WGS data of tumor sample, the evaluation procedure is similar. There are only slight differences.

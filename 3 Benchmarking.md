@@ -20,19 +20,19 @@ The following steps illustrate how to utilize the output of PSiTE to evaluate mu
   The script cmp_snv.sh is used to get a brief summary of SNV precitions, including false positive and false negative predictions.
   
   - For single tumor sample                    
-  `bash scripts/cmp_snv.sh mutect_output/out/variants/ snv_stats.txt`
+  `bash scripts/cmp_snv.sh mutect_output/out/variants/ output/phylovar_snvs/tumor.snv snv_stats.txt`
   
   - For multi-regional tumor sample   
   ```
   for i in {1..5..1}; do
-    bash scripts/cmp_snv.sh mutect_output/sct"$i"/out/variants/ snv_stats_sct"$i".txt 
+    bash scripts/cmp_snv.sh mutect_output/sct"$i"/out/variants/ output/phylovar_snvs/sct"$i".snv snv_stats_sct"$i".txt 
   done
   ```
 
 #### Evaluating CNV detection tool (Sequenza)
 - Call CNVs with sequenza. 
 
-  A Snakemake pipeline (Snakefile_sequenza_wes) to run Sequenza is provided in *scripts*. A wrapper script run_sequenza.sh is used to execute the pipeline. Please use **Python 2** to run Sequenza pipeline.  The output will be put in folder *sequenza_output*. Please create this folder if it does not exist.
+  A Snakemake pipeline (Snakefile_sequenza_wes) to run Sequenza is provided in *scripts*. A wrapper script run_sequenza.sh is used to execute the pipeline. Please use **Python 2** to run Sequenza pipeline.  The output will be put in folder *sequenza_output*. Please create this folder if it does not exist. Note that script run_sequenza.sh requires the **absolute** paths of directories.
    
   - For single tumor sample  
   `
@@ -50,12 +50,12 @@ The following steps illustrate how to utilize the output of PSiTE to evaluate mu
   The script cmp_cnv.sh is used to get a brief summary of CNV precitions, including predicted ploidy, purity, false positives, and false negatives. It will call script compare_cnv.py to compute the overlap between predicted CNVs and simulated CNVs. This script is from paper *"Rieber, N., Bohnert, R., Ziehm, U. and Jansen, G., 2017. Reliability of algorithmic somatic copy number alteration detection from targeted capture data. Bioinformatics, 33(18), pp.2791-2798"*.    
   
   - For single tumor sample    
-  `bash scripts/cmp_cnv.sh sequenza_output/output/sequenza/sample/ cnv_stats.txt`
+  `bash scripts/cmp_cnv.sh sequenza_output/output/sequenza/sample/ output/phylovar_cnvs/tumor.cnv cnv_stats.txt`
   
   - For multi-regional tumor sample   
   ```
   for i in {2..5..1}; do
-    bash scripts/cmp_cnv.sh sequenza_output/sct"$i"/output/sequenza/sample/ cnv_stats_sct"$i".txt 
+    bash scripts/cmp_cnv.sh sequenza_output/sct"$i"/output/sequenza/sample/ output/phylovar_cnvs/sct"$i".cnv cnv_stats_sct"$i".txt 
   done  
   ```
   
